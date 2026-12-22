@@ -115,6 +115,24 @@ if (state == UpdateState.force) {
 }
 ```
 
+## Desktop store destinations
+
+Pass the store identifier itself for macOS and Windows. On Linux, supply a complete download URL. Replace these sample values with your own before enabling the update button.
+
+```dart
+final desktopConfig = UpdateConfig(
+  latestAvailableVersion: AppVersion.parse('2.0.0'),
+  minimumRequiredWindowsVersion: AppVersion.parse('1.5.0'),
+  macAppStoreId: '123456789',
+  windowsStoreId: '9EXAMPLE1234',
+  linuxUpdateUrl: 'https://example.com/download',
+);
+```
+
+With this configuration, Windows users below 1.5.0 must update. On macOS and Linux the latest version alone prompts an optional update. Omit `customUrl` when using platform destinations because it overrides every store ID and the Linux URL.
+
+When building your own button, await `StoreService.openStore` and handle a `false` result. For example, offer a link the user can copy when the platform has no store handler.
+
 ## Supported Platforms
 
 | Platform | Supported | Redirection |
