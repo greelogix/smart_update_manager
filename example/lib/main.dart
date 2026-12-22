@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_update_manager/smart_update_manager.dart';
 
@@ -37,6 +38,7 @@ class _UpdateDemoPageState extends State<UpdateDemoPage> {
   @override
   void initState() {
     super.initState();
+    if (kIsWeb) return;
     // Example of checking on launch
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _checkUpdate(silent: true);
@@ -108,6 +110,14 @@ class _UpdateDemoPageState extends State<UpdateDemoPage> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
+            if (kIsWeb)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 16),
+                child: Text(
+                  'Web skips update checks. Run this example on Android, iOS, macOS, Windows or Linux to try the prompts.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
             _buildVersionControl(
               title: 'Force Update Threshold (Min Required)',
               value: _minRequired,
@@ -123,7 +133,7 @@ class _UpdateDemoPageState extends State<UpdateDemoPage> {
             ),
             const SizedBox(height: 48),
             ElevatedButton.icon(
-              onPressed: _checking ? null : () => _checkUpdate(),
+              onPressed: kIsWeb || _checking ? null : () => _checkUpdate(),
               icon: const Icon(Icons.refresh),
               label: const Text('Simulate Update Check'),
               style: ElevatedButton.styleFrom(
